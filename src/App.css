@@ -1,38 +1,187 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.score {
+  font-size: 24px;
+}
+
+.restart-button {
+  font-size: 18px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: #4CAF50;
   color: white;
+  cursor: pointer;
 }
 
-.App-link {
-  color: #61dafb;
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 5px;
+  border: 1px solid #ddd;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.cell {
+  background-color: #eee;
+  padding: 10px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cell-value {
+  font-size: 24px;
+}
+/* Reset & base styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #faf8ef;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Container */
+.container {
+  text-align: center;
+  background: #f9f6f2;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+  width: fit-content;
+  user-select: none;
+}
+
+/* Title */
+h1 {
+  font-weight: 700;
+  font-size: 48px;
+  color: #776e65;
+  margin-bottom: 24px;
+  letter-spacing: 2px;
+}
+
+/* Controls container - score + button */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+/* Score styling */
+.score {
+  background-color: #bbada0;
+  color: #f9f6f2;
+  font-size: 24px;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  min-width: 140px;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,0.2);
+  user-select: none;
+}
+
+/* Restart button styling */
+.restart-button {
+  background-color: #8f7a66;
+  color: #f9f6f2;
+  font-size: 20px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 32px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #6f6351;
+  transition: background-color 0.2s ease;
+  user-select: none;
+}
+
+.restart-button:hover {
+  background-color: #9e8b76;
+}
+
+.restart-button:active {
+  box-shadow: none;
+  transform: translateY(2px);
+}
+
+/* Board styles */
+.board {
+  background: #bbada0;
+  padding: 16px;
+  border-radius: 12px;
+  display: inline-block;
+  box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+/* Each row */
+.row {
+  display: flex;
+}
+
+/* Tiles */
+.tile {
+  width: 80px;
+  height: 80px;
+  margin: 8px 8px 0 0;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 80px;
+  text-align: center;
+  user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  color: #776e65;
+}
+
+/* Remove margin on last tile of each row */
+.row > .tile:last-child {
+  margin-right: 0;
+}
+
+/* Tile colors based on number */
+.tile-0    { background: #cdc1b4; color: transparent; }
+.tile-2    { background: #eee4da; color: #776e65; }
+.tile-4    { background: #ede0c8; color: #776e65; }
+.tile-8    { background: #f2b179; color: #f9f6f2; }
+.tile-16   { background: #f59563; color: #f9f6f2; }
+.tile-32   { background: #f67c5f; color: #f9f6f2; }
+.tile-64   { background: #f65e3b; color: #f9f6f2; }
+.tile-128  { background: #edcf72; color: #f9f6f2; font-size: 28px; }
+.tile-256  { background: #edcc61; color: #f9f6f2; font-size: 28px; }
+.tile-512  { background: #edc850; color: #f9f6f2; font-size: 28px; }
+.tile-1024 { background: #edc53f; color: #f9f6f2; font-size: 24px; }
+.tile-2048 { background: #edc22e; color: #f9f6f2; font-size: 24px; }
+
+/* Game Over text */
+.game-over {
+  margin-top: 30px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #f44336;
+  user-select: none;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
 }
